@@ -1,0 +1,46 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: API-GATEWAY
+
+  main:
+    web-application-type: reactive
+
+  cloud:
+    gateway:
+      routes:
+          - id: user-service
+            uri: lb://USERSERVICE
+            predicates:
+             - Path=/api/auth/**
+
+          - id: product-service
+            uri: lb://PRODUCTSERVICE
+            predicates:
+             - Path=/api/products/**
+
+          - id: order-service
+            uri: lb://ORDERSERVICE
+            predicates:
+            - Path=/api/orders/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+  instance:
+    hostname: localhost
+    prefer-ip-address: true
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

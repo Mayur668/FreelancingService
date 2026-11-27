@@ -1,0 +1,11 @@
+Server:
+  port: 8761
+
+Spring:
+  application:
+    name: discovery-server
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-register: false
