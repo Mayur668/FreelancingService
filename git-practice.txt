@@ -1,0 +1,4 @@
+Learning Git practically.
+Understanding the staging area.
+Practising Git commands for backend development.
+this file is new.
