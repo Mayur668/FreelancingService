@@ -7,3 +7,9 @@ main branch: developer add logging improvement
 Deployment configuration:developer a version.
 Deployment configuration:developer b version.
 
+Practicing github remote repositories and pull requests.
+
+
+
+
+
